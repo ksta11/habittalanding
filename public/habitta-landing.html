@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habitta - Plataforma de Gestión de Alquileres</title>
+    <meta name="description" content="Habitta es la plataforma móvil que conecta propietarios e inquilinos para gestionar alquileres a largo plazo de forma segura y eficiente.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom color palette */
+        :root {
+            --primary-light: #BD93EF;
+            --primary-intense: #A346E6;
+            --accent: #531A99;
+            --dark-tone: #320964;
+        }
+
+        /* Custom animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.8s ease-out forwards;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+        }
+
+        .animate-on-scroll.visible {
+            animation: fadeUp 0.8s ease-out forwards;
+        }
+
+        /* Gradient backgrounds */
+        .gradient-purple {
+            background: linear-gradient(135deg, #BD93EF 0%, #A346E6 100%);
+        }
+
+        .gradient-purple-dark {
+            background: linear-gradient(135deg, #531A99 0%, #320964 100%);
+        }
+
+        /* Custom button styles */
+        .btn-primary {
+            background: var(--primary-intense);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(163, 70, 230, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-intense);
+            border: 2px solid var(--primary-intense);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-light);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(163, 70, 230, 0.2);
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            max-height: 500px;
+        }
+
+        /* Smooth scroll offset for fixed header */
+        section {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+    
+    <!-- Fixed Header -->
+    <header class="fixed top-0 left-0 right-0 bg-white shadow-md z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-lg gradient-purple flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">H</span>
+                    </div>
+                    <span class="text-2xl font-bold" style="color: var(--primary-intense);">Habitta</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <ul class="hidden md:flex space-x-6 items-center">
+                    <li><a href="#inicio" class="hover:text-purple-600 transition">Inicio</a></li>
+                    <li><a href="#caracteristicas" class="hover:text-purple-600 transition">Características</a></li>
+                    <li><a href="#como-funciona" class="hover:text-purple-600 transition">Cómo funciona</a></li>
+                    <li><a href="#beneficios" class="hover:text-purple-600 transition">Beneficios</a></li>
+                    <li><a href="#planes" class="hover:text-purple-600 transition">Planes</a></li>
+                    <li><a href="#app" class="hover:text-purple-600 transition">App</a></li>
+                    <li><a href="#quienes-somos" class="hover:text-purple-600 transition">Quiénes Somos</a></li>
+                    <li><a href="#contacto" class="hover:text-purple-600 transition">Contacto</a></li>
+                </ul>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu md:hidden">
+                <ul class="pt-4 space-y-3">
+                    <li><a href="#inicio" class="block hover:text-purple-600 transition">Inicio</a></li>
+                    <li><a href="#caracteristicas" class="block hover:text-purple-600 transition">Características</a></li>
+                    <li><a href="#como-funciona" class="block hover:text-purple-600 transition">Cómo funciona</a></li>
+                    <li><a href="#beneficios" class="block hover:text-purple-600 transition">Beneficios</a></li>
+                    <li><a href="#planes" class="block hover:text-purple-600 transition">Planes</a></li>
+                    <li><a href="#app" class="block hover:text-purple-600 transition">App</a></li>
+                    <li><a href="#quienes-somos" class="block hover:text-purple-600 transition">Quiénes Somos</a></li>
+                    <li><a href="#contacto" class="block hover:text-purple-600 transition">Contacto</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="pt-24 pb-16 md:pt-32 md:pb-24 gradient-purple-dark">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-white fade-up">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                        Gestiona tus alquileres de forma inteligente
+                    </h1>
+                    <p class="text-lg md:text-xl mb-8 text-purple-100">
+                        Habitta es la plataforma móvil que conecta propietarios e inquilinos, facilitando la gestión completa de alquileres a largo plazo en un solo lugar.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#app" class="btn-primary px-8 py-4 rounded-lg font-semibold text-center inline-block">
+                            Descargar APK
+                        </a>
+                        <a href="#caracteristicas" class="btn-secondary px-8 py-4 rounded-lg font-semibold text-center inline-block">
+                            Conocer más
+                        </a>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <img src="mobile-app-mockup-habitta-interface.jpg" alt="Habitta App Mockup" class="w-full max-w-md mx-auto drop-shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Características Section -->
+    <section id="caracteristicas" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--accent);">Características principales</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Todo lo que necesitas para gestionar tus propiedades y alquileres en una sola aplicación
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover animate-on-scroll">
+                    <div class="w-16 h-16 rounded-lg gradient-purple flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: var(--accent);">Publicación rápida</h3>
+                    <p class="text-gray-600">
+                        Publica tus propiedades en minutos con fotos, descripción y detalles completos.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover animate-on-scroll">
+                    <div class="w-16 h-16 rounded-lg gradient-purple flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: var(--accent);">Gestión de solicitudes</h3>
+                    <p class="text-gray-600">
+                        Recibe y gestiona solicitudes de arriendo de forma organizada y eficiente.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover animate-on-scroll">
+                    <div class="w-16 h-16 rounded-lg gradient-purple flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: var(--accent);">Perfiles verificados</h3>
+                    <p class="text-gray-600">
+                        Conecta con usuarios verificados para mayor seguridad y confianza.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover animate-on-scroll">
+                    <div class="w-16 h-16 rounded-lg gradient-purple flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: var(--accent);">Gestión de pagos</h3>
+                    <p class="text-gray-600">
+                        Administra pagos de arriendo de forma segura y transparente.
+                    </p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover animate-on-scroll">
+                    <div class="w-16 h-16 rounded-lg gradient-purple flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: var(--accent);">Sistema de reseñas</h3>
+                    <p class="text-gray-600">
+                        Lee y deja reseñas para construir una comunidad confiable.
+                    </p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg card-hover animate-on-scroll">
+                    <div class="w-16 h-16 rounded-lg gradient-purple flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: var(--accent);">Agenda de mantenimientos</h3>
+                    <p class="text-gray-600">
+                        Programa y gestiona mantenimientos de tus propiedades fácilmente.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo Funciona Section -->
+    <section id="como-funciona" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--accent);">¿Cómo funciona?</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Comienza a gestionar tus alquileres en 4 simples pasos
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="text-center animate-on-scroll">
+                    <div class="w-20 h-20 rounded-full gradient-purple flex items-center justify-center mx-auto mb-6">
+                        <span class="text-white text-3xl font-bold">1</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: var(--accent);">Regístrate</h3>
+                    <p class="text-gray-600">
+                        Crea tu cuenta en minutos y completa tu perfil de propietario o inquilino.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center animate-on-scroll">
+                    <div class="w-20 h-20 rounded-full gradient-purple flex items-center justify-center mx-auto mb-6">
+                        <span class="text-white text-3xl font-bold">2</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: var(--accent);">Publica o busca</h3>
+                    <p class="text-gray-600">
+                        Publica tus propiedades o busca el inmueble perfecto para ti.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center animate-on-scroll">
+                    <div class="w-20 h-20 rounded-full gradient-purple flex items-center justify-center mx-auto mb-6">
+                        <span class="text-white text-3xl font-bold">3</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: var(--accent);">Conecta y gestiona</h3>
+                    <p class="text-gray-600">
+                        Conecta con usuarios, gestiona solicitudes y coordina visitas.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="text-center animate-on-scroll">
+                    <div class="w-20 h-20 rounded-full gradient-purple flex items-center justify-center mx-auto mb-6">
+                        <span class="text-white text-3xl font-bold">4</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: var(--accent);">Finaliza el arriendo</h3>
+                    <p class="text-gray-600">
+                        Completa el proceso de arriendo y gestiona todo desde la app.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios Section -->
+    <section id="beneficios" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--accent);">Beneficios de usar Habitta</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Descubre por qué miles de usuarios confían en nuestra plataforma
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Benefit 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center card-hover animate-on-scroll">
+                    <div class="w-16 h-16 rounded-full gradient-purple flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: var(--accent);">Ahorro de tiempo</h3>
+                    <p class="text-gray-600">
+                        Gestiona todo desde una sola app sin papeleos ni procesos complicados.
+                    </p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center card-hover animate-on-scroll">
+                    <div class="w-16 h-16 rounded-full gradient-purple flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: var(--accent);">Transparencia</h3>
+                    <p class="text-gray-600">
+                        Información clara y detallada de propiedades, usuarios y transacciones.
+                    </p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center card-hover animate-on-scroll">
+                    <div class="w-16 h-16 rounded-full gradient-purple flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: var(--accent);">Seguridad</h3>
+                    <p class="text-gray-600">
+                        Perfiles verificados y sistema de reseñas para mayor confianza.
+                    </p>
+                </div>
+
+                <!-- Benefit 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center card-hover animate-on-scroll">
+                    <div class="w-16 h-16 rounded-full gradient-purple flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: var(--accent);">Todo en un lugar</h3>
+                    <p class="text-gray-600">
+                        Publicación, búsqueda, pagos, mantenimientos y más en una sola plataforma.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planes Section -->
+    <section id="planes" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--accent);">Planes y precios</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Elige el plan que mejor se adapte a tus necesidades
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Plan Básico -->
+                <div class="bg-white border-2 border-gray-200 p-8 rounded-xl shadow-lg card-hover animate-on-scroll">
+                    <h3 class="text-2xl font-bold mb-2" style="color: var(--accent);">Plan Básico</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold" style="color: var(--primary-intense);">$0</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">Duración: 15 días</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-600">Publicación sin costo</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-600">Expira tras 15 días</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-600">Visibilidad estándar</span>
+                        </li>
+                    </ul>
+                    <button class="w-full btn-secondary px-6 py-3 rounded-lg font-semibold">
+                        Comenzar gratis
+                    </button>
+                </div>
+
+                <!-- Plan Destacado -->
+                <div class="bg-white border-2 border-purple-500 p-8 rounded-xl shadow-lg card-hover animate-on-scroll relative">
+                    <div class="absolute top-0 right-0 bg-purple-500 text-white px-4 py-1 rounded-bl-lg rounded-tr-lg text-sm font-semibold">
+                        Popular
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2" style="color: var(--accent);">Plan Destacado</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold" style="color: var(--primary-intense);">$11.900</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">Duración: 30 días</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-600">Publicación sin límite</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-600">Propiedad destacada</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-600">Estadísticas básicas</span>
+                        </li>
+                    </ul>
+                    <button class="w-full btn-primary px-6 py-3 rounded-lg font-semibold">
+                        Elegir plan
+                    </button>
+                </div>
+
+                <!-- Plan Gestión -->
+                <div class="bg-white border-2 border-gray-200 p-8 rounded-xl shadow-lg card-hover animate-on-scroll">
+                    <h3 class="text-2xl font-bold mb-2" style="color: var(--accent);">Plan Gestión</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold" style="color: var(--primary-intense);">2.5%</span>
+                        <span class="text-gray-600"> de la renta</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">Duración: 30 días</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-600">Todo del Destacado</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-600">Verificación de antecedentes</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-600">Gestión de pagos</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-600">Soporte técnico</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-600">Seguro opcional</span>
+                        </li>
+                    </ul>
+                    <button class="w-full btn-secondary px-6 py-3 rounded-lg font-semibold">
+                        Elegir plan
+                    </button>
+                </div>
+
+                <!-- Plan Integral -->
+                <div class="bg-white border-2 border-gray-200 p-8 rounded-xl shadow-lg card-hover animate-on-scroll">
+                    <h3 class="text-2xl font-bold mb-2" style="color: var(--accent);">Plan Integral</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold" style="color: var(--primary-intense);">5%</span>
+                        <span class="text-gray-600"> de la renta</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">Duración: 30 días</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-600">Todo del Gestión</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-600">Coordinación de mantenimientos</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-600">Atención presencial en emergencias</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-600">Estadísticas avanzadas</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-600">Seguro incluido</span>
+                        </li>
+                    </ul>
+                    <button class="w-full btn-secondary px-6 py-3 rounded-lg font-semibold">
+                        Elegir plan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Descarga la App Section -->
+    <section id="app" class="py-16 md:py-24 gradient-purple-dark">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-white animate-on-scroll">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                        Descarga la app y comienza hoy
+                    </h2>
+                    <p class="text-lg mb-8 text-purple-100">
+                        Disponible para Android. Descarga el APK y empieza a gestionar tus alquileres de forma inteligente y segura.
+                    </p>
+                    <a href="apk/habitta-app.apk" download="habitta-app.apk" class="btn-primary px-8 py-4 rounded-lg font-semibold inline-block">
+                        Descargar APK
+                    </a>
+                    <p class="text-sm text-purple-200 mt-4">
+                        * MVP en desarrollo - Versión beta disponible
+                    </p>
+                </div>
+                <div class="animate-on-scroll">
+                    <img src="mobile-app-mockup-habitta-interface.jpg" alt="Habitta App" class="w-full max-w-md mx-auto drop-shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiénes Somos Section -->
+    <section id="quienes-somos" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--accent);">Quiénes Somos</h2>
+                <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                    Somos un equipo de estudiantes de Ingeniería de Sistemas del último semestre, apasionados por crear soluciones tecnológicas modernas para el sector inmobiliario. Habitta nace como un proyecto académico con enfoque profesional que busca digitalizar y simplificar los procesos de arriendo.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Team Member 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center card-hover animate-on-scroll">
+                    <img src="professional-portrait.png" alt="Team Member 1" class="w-32 h-32 rounded-full mx-auto mb-6 object-cover">
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--accent);">Nombre del Desarrollador</h3>
+                    <p class="text-purple-600 font-semibold mb-3">Desarrollador Fullstack</p>
+                    <p class="text-gray-600">
+                        Especializado en arquitectura de sistemas y desarrollo backend.
+                    </p>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center card-hover animate-on-scroll">
+                    <img src="professional-portrait.png" alt="Team Member 2" class="w-32 h-32 rounded-full mx-auto mb-6 object-cover">
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--accent);">Nombre del Desarrollador</h3>
+                    <p class="text-purple-600 font-semibold mb-3">Desarrollador Frontend</p>
+                    <p class="text-gray-600">
+                        Experto en diseño de interfaces y experiencia de usuario.
+                    </p>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center card-hover animate-on-scroll">
+                    <img src="professional-portrait.png" alt="Team Member 3" class="w-32 h-32 rounded-full mx-auto mb-6 object-cover">
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--accent);">Nombre del Desarrollador</h3>
+                    <p class="text-purple-600 font-semibold mb-3">Fullstack & Documentación</p>
+                    <p class="text-gray-600">
+                        Desarrollo integral y gestión de documentación técnica.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section id="contacto" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-12 animate-on-scroll">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--accent);">Contáctanos</h2>
+                    <p class="text-gray-600 text-lg">
+                        ¿Tienes preguntas? Estamos aquí para ayudarte
+                    </p>
+                </div>
+
+                <div class="bg-gray-50 p-8 rounded-xl shadow-lg animate-on-scroll">
+                    <div class="mb-8 text-center">
+                        <p class="text-gray-600 mb-2">Email:</p>
+                        <a href="mailto:contacto@habitta.com" class="text-xl font-semibold" style="color: var(--primary-intense);">
+                            contacto@habitta.com
+                        </a>
+                    </div>
+
+                    <form class="space-y-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Nombre</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Tu nombre">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="tu@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Mensaje</label>
+                            <textarea rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Tu mensaje"></textarea>
+                        </div>
+                        <button type="submit" class="w-full btn-primary px-6 py-4 rounded-lg font-semibold">
+                            Enviar mensaje
+                        </button>
+                    </form>
+
+                    <p class="text-center text-sm text-gray-500 mt-6">
+                        * MVP en desarrollo - Formulario no funcional en esta versión
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 rounded-lg gradient-purple flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">H</span>
+                        </div>
+                        <span class="text-2xl font-bold">Habitta</span>
+                    </div>
+                    <p class="text-gray-400">
+                        La plataforma móvil para gestionar alquileres de forma inteligente.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Navegación</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#inicio" class="hover:text-white transition">Inicio</a></li>
+                        <li><a href="#caracteristicas" class="hover:text-white transition">Características</a></li>
+                        <li><a href="#planes" class="hover:text-white transition">Planes</a></li>
+                        <li><a href="#contacto" class="hover:text-white transition">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contacto</h4>
+                    <p class="text-gray-400">
+                        Email: contacto@habitta.com
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Habitta. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with animate-on-scroll class
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add active state to navigation based on scroll position
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollY = window.pageYOffset;
+
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 100;
+                const sectionId = section.getAttribute('id');
+                const navLink = document.querySelector(`a[href="#${sectionId}"]`);
+
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    document.querySelectorAll('nav a').forEach(link => {
+                        link.classList.remove('text-purple-600');
+                    });
+                    if (navLink) {
+                        navLink.classList.add('text-purple-600');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
